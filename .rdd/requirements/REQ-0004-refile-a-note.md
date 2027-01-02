@@ -20,5 +20,5 @@ Approved by Smowheer on 2027-01-02
 
 ## Verification
 
-- AC-1: Unverified: nothing has been built yet.
-- AC-2: Unverified: nothing has been built yet.
+- AC-1: Test `refiles_from_the_inbox_and_can_undo_it` in [app tests](../../app/src/test/java/io/github/smowheer/quicktome/AppTest.kt)
+- AC-2: Unverified: Smowheer has not tried it on the phone yet.

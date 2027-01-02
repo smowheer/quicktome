@@ -26,9 +26,9 @@ Approved by Smowheer on 2027-01-02
 
 ## Verification
 
-- AC-1: Unverified: nothing has been built yet.
-- AC-2: Unverified: nothing has been built yet.
-- AC-3: Unverified: nothing has been built yet.
-- AC-4: Unverified: nothing has been built yet.
-- AC-5: Unverified: nothing has been built yet.
-- AC-6: Unverified: nothing has been built yet.
+- AC-1: Test `tomorrow_counts_from_today_also_for_an_overdue_todo` in [widget tests](../../app/src/test/java/io/github/smowheer/quicktome/TodayWidgetTest.kt)
+- AC-2: Test `tomorrow_counts_from_today_also_for_an_overdue_todo` in [widget tests](../../app/src/test/java/io/github/smowheer/quicktome/TodayWidgetTest.kt)
+- AC-3: Unverified: Smowheer has not tried it on the phone yet.
+- AC-4: Test `tomorrow_counts_from_today_also_for_an_overdue_todo` in [widget tests](../../app/src/test/java/io/github/smowheer/quicktome/TodayWidgetTest.kt)
+- AC-5: Test `next_week_is_seven_days_from_today` in [widget tests](../../app/src/test/java/io/github/smowheer/quicktome/TodayWidgetTest.kt)
+- AC-6: Test `any_other_date_can_be_picked` in [widget tests](../../app/src/test/java/io/github/smowheer/quicktome/TodayWidgetTest.kt)

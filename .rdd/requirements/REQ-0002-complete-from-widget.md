@@ -25,8 +25,8 @@ Approved by Smowheer on 2027-01-02
 
 ## Verification
 
-- AC-1: Unverified: nothing has been built yet.
-- AC-2: Unverified: nothing has been built yet.
-- AC-3: Unverified: nothing has been built yet.
-- AC-4: Unverified: nothing has been built yet.
-- AC-5: Unverified: nothing has been built yet.
+- AC-1: Test `lists_todays_todos` in [widget tests](../../app/src/test/java/io/github/smowheer/quicktome/TodayWidgetTest.kt)
+- AC-2: Test `done_completes_without_opening_the_app` in [widget tests](../../app/src/test/java/io/github/smowheer/quicktome/TodayWidgetTest.kt)
+- AC-3: Test `done_completes_without_opening_the_app` in [widget tests](../../app/src/test/java/io/github/smowheer/quicktome/TodayWidgetTest.kt)
+- AC-4: Test `done_note_stays_in_its_notebook` in [note store tests](../../app/src/test/java/io/github/smowheer/quicktome/NoteStoreTest.kt)
+- AC-5: Test `done_completes_without_opening_the_app` in [widget tests](../../app/src/test/java/io/github/smowheer/quicktome/TodayWidgetTest.kt)

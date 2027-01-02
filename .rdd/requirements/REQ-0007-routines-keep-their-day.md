@@ -37,12 +37,16 @@ Approved by Smowheer on 2027-01-02
 
 ## Verification
 
-- AC-1: Unverified: nothing has been built yet.
-- AC-2: Unverified: nothing has been built yet.
-- AC-3: Unverified: nothing has been built yet.
-- AC-4: Unverified: nothing has been built yet.
-- AC-5: Unverified: nothing has been built yet.
-- AC-6: Unverified: nothing has been built yet.
-- AC-7: Unverified: nothing has been built yet.
-- AC-8: Unverified: nothing has been built yet.
-- AC-9: Unverified: nothing has been built yet.
+- AC-1: Test `can_repeat_monthly_on_a_fixed_day` in [app tests](../../app/src/test/java/io/github/smowheer/quicktome/AppTest.kt)
+- AC-2: Test `monthly_completed_late_stays_on_its_day` in [repeat tests](../../app/src/test/java/io/github/smowheer/quicktome/RepeatTest.kt)
+- AC-2: Test `completed_routine_moves_on_to_its_next_day` in [note store tests](../../app/src/test/java/io/github/smowheer/quicktome/NoteStoreTest.kt)
+- AC-3: Test `monthly_completed_on_time_is_due_next_month` in [repeat tests](../../app/src/test/java/io/github/smowheer/quicktome/RepeatTest.kt)
+- AC-4: Test `monthly_completed_very_late_skips_missed_days` in [repeat tests](../../app/src/test/java/io/github/smowheer/quicktome/RepeatTest.kt)
+- AC-5: Test `can_repeat_on_chosen_weekdays` in [app tests](../../app/src/test/java/io/github/smowheer/quicktome/AppTest.kt)
+- AC-6: Test `weekdays_completed_late_is_due_on_the_next_chosen_day` in [repeat tests](../../app/src/test/java/io/github/smowheer/quicktome/RepeatTest.kt)
+- AC-7: Test `can_repeat_daily` in [app tests](../../app/src/test/java/io/github/smowheer/quicktome/AppTest.kt)
+- AC-7: Test `daily_is_due_the_day_after_completion` in [repeat tests](../../app/src/test/java/io/github/smowheer/quicktome/RepeatTest.kt)
+- AC-8: Test `can_repeat_weekly` in [app tests](../../app/src/test/java/io/github/smowheer/quicktome/AppTest.kt)
+- AC-8: Test `weekly_keeps_its_weekday` in [repeat tests](../../app/src/test/java/io/github/smowheer/quicktome/RepeatTest.kt)
+- AC-9: Test `can_repeat_yearly` in [app tests](../../app/src/test/java/io/github/smowheer/quicktome/AppTest.kt)
+- AC-9: Test `yearly_keeps_its_date` in [repeat tests](../../app/src/test/java/io/github/smowheer/quicktome/RepeatTest.kt)

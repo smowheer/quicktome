@@ -24,5 +24,5 @@ Approved by Smowheer on 2027-01-02
 
 ## Verification
 
-- AC-1: Unverified: nothing has been built yet.
-- AC-2: Unverified: nothing has been built yet.
+- AC-1: Unverified: it runs on a simulated Android 13 phone, but was not installed on the Galaxy S20 FE yet.
+- AC-2: Unverified: it was placed on the home screen of a simulated Android 13 phone, but not on the Galaxy S20 FE yet.

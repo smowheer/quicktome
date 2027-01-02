@@ -37,4 +37,4 @@ documentation.
 
 ## ADRs
 
-Add links here as ADRs are created.
+- [ADR-0001: Native Android app with SQLite](adrs/ADR-0001-native-android-app.md)
