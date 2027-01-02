@@ -20,12 +20,15 @@ Proposed
 - AC-1: Smowheer can save a backup that holds the notes of all notebooks.
 - AC-2: The backup can be read without quicktome, as plain text.
 
+## Out of scope
+
+- Bringing changes made to the backup files back into quicktome. Smowheer expects a
+  one-way backup to be enough (2027-01-02).
+
 ## Open questions
 
 - Is starting a backup by hand enough, as in Orgzly, or should it also run by itself?
 - Should it go to Dropbox, as in Orgzly, or somewhere else?
-- Is a copy of the notes enough, or should changes made to the files in Dropbox come
-  back into quicktome, as a sync would do?
 - Should quicktome be able to restore notes from it?
 
 ## Verification
