@@ -20,7 +20,10 @@ documentation.
 
 ## Goals
 
-Add links here as goals are created.
+- [G-0001: Capture any thought extremely quickly](goals/G-0001-capture-quickly.md)
+- [G-0002: Organizing notes feels really good](goals/G-0002-organize-with-ease.md)
+- [G-0003: Do the most common things from a widget](goals/G-0003-act-from-widget.md)
+- [G-0004: A slimmer alternative to Orgzly](goals/G-0004-stay-slim.md)
 
 ## Requirements
 
