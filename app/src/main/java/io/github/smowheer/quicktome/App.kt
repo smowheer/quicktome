@@ -55,6 +55,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -105,6 +106,9 @@ private fun ListScreen(
         if (list == TODAY) store.dueNotes() else store.notesIn(list)
     }
     val waiting = remember(revision) { store.notesIn(NoteStore.INBOX).count { !it.done } }
+    val version = remember {
+        context.packageManager.getPackageInfo(context.packageName, 0).versionName
+    }
     var rescheduling by remember { mutableStateOf<Note?>(null) }
     var refiling by remember { mutableStateOf<Note?>(null) }
     var naming by remember { mutableStateOf<Notebook?>(null) }
@@ -185,6 +189,17 @@ private fun ListScreen(
                     onRefile = { refiling = note },
                     onDelete = { withUndo(note, "Deleted") { store.delete(note.id) } },
                 )
+            }
+            if (list == TODAY) {
+                item(key = "version") {
+                    Text(
+                        "quicktome $version",
+                        Modifier.fillMaxWidth().padding(24.dp),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                    )
+                }
             }
         }
     }

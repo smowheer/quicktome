@@ -55,6 +55,16 @@ class AppTest {
         rule.onNodeWithContentDescription(description).performClick()
 
     @Test
+    fun installed_version_is_shown() {
+        val app = RuntimeEnvironment.getApplication()
+        val version = app.packageManager.getPackageInfo(app.packageName, 0).versionName
+        assertTrue(version!!.matches(Regex("\\d+\\.\\d+\\.\\d+")))
+        rule.onNodeWithText("quicktome $version").assertIsDisplayed()
+        add("Buy milk")
+        rule.onNodeWithText("quicktome $version").assertIsDisplayed()
+    }
+
+    @Test
     fun opening_a_notebook_shows_its_notes() {
         val projects = rule.runOnUiThread<Long> { store.addNotebook("Projects") }
         add("App idea", projects)
