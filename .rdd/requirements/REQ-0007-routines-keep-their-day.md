@@ -7,7 +7,7 @@ Smowheer's biggest annoyances.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2027-01-02
 
 ## Goal
 
@@ -26,10 +26,9 @@ Proposed
   Wednesday and Friday.
 - AC-6: A task for Monday, Wednesday and Friday that is due on Monday and completed
   on Tuesday is next due on Wednesday.
-
-## Open questions
-
-- Which other rhythms are needed, for example daily or yearly?
+- AC-7: A task can be set to repeat daily.
+- AC-8: A task can be set to repeat weekly.
+- AC-9: A task can be set to repeat yearly.
 
 ## Out of scope
 
@@ -44,3 +43,6 @@ Proposed
 - AC-4: Unverified: nothing has been built yet.
 - AC-5: Unverified: nothing has been built yet.
 - AC-6: Unverified: nothing has been built yet.
+- AC-7: Unverified: nothing has been built yet.
+- AC-8: Unverified: nothing has been built yet.
+- AC-9: Unverified: nothing has been built yet.

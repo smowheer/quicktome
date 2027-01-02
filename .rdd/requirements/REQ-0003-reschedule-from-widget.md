@@ -5,7 +5,7 @@ Orgzly requires today: click on the to-do, go into it, then change the date.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2027-01-02
 
 ## Goal
 
@@ -21,10 +21,8 @@ Proposed
   their phone.
 - AC-4: Tomorrow is offered as a new date with one tap, and means the day after the
   current day, whatever the to-do's old date was.
-
-## Open questions
-
-- Besides tomorrow, should next week and a date picker be offered too?
+- AC-5: Next week is offered as a new date with one tap.
+- AC-6: Any other date can be chosen with a date picker.
 
 ## Verification
 
@@ -32,3 +30,5 @@ Proposed
 - AC-2: Unverified: nothing has been built yet.
 - AC-3: Unverified: nothing has been built yet.
 - AC-4: Unverified: nothing has been built yet.
+- AC-5: Unverified: nothing has been built yet.
+- AC-6: Unverified: nothing has been built yet.

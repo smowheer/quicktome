@@ -6,7 +6,7 @@ from Getting Things Done, where new notes wait until Smowheer goes over them.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2027-01-02
 
 ## Goal
 

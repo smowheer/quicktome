@@ -8,7 +8,7 @@ so that it shows up in today's list and still asks for a decision.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2027-01-02
 
 ## Goal
 
