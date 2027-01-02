@@ -20,19 +20,27 @@ Proposed
   1st of the following month.
 - AC-3: A monthly task due on the 1st and completed on the 1st is next due on the
   1st of the following month.
+- AC-4: A monthly task due on 1 January and completed on 7 February is next due on
+  1 March. The missed 1 February does not come back as an extra task.
+- AC-5: A task can be set to repeat on chosen weekdays, for example Monday,
+  Wednesday and Friday.
+- AC-6: A task for Monday, Wednesday and Friday that is due on Monday and completed
+  on Tuesday is next due on Wednesday.
 
 ## Open questions
 
-- Which other rhythms are needed besides monthly, for example daily, weekly or
-  yearly?
-- If a routine task is completed so late that its next day has already passed, is
-  it enough that it comes back on the next fixed day still to come?
-- Should notes have more states than to do and done, such as the routine and
-  project states Smowheer has in Orgzly, or customizable ones? Smowheer has not
-  decided.
+- Which other rhythms are needed, for example daily or yearly?
+
+## Out of scope
+
+- A separate state for routines or projects, for now. Notes have the states to do
+  and done; a routine is a to-do that repeats.
 
 ## Verification
 
 - AC-1: Unverified: nothing has been built yet.
 - AC-2: Unverified: nothing has been built yet.
 - AC-3: Unverified: nothing has been built yet.
+- AC-4: Unverified: nothing has been built yet.
+- AC-5: Unverified: nothing has been built yet.
+- AC-6: Unverified: nothing has been built yet.
