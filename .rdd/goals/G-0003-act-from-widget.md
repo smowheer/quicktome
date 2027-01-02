@@ -9,20 +9,19 @@ selecting a new one.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2027-01-02
 
 ## Success criteria
 
-- Today's to-dos can be seen at a glance in the widget and acted on there.
+- Today's to-dos can be seen at a glance in the widget and set to done
+  there.
+- Taking a note can be started from the widget.
 - Rescheduling a to-do from the widget is quick and no longer feels cumbersome,
   and does not require going into the to-do first.
 - Smowheer uses the widget for the most common things and finds it nice to use.
 
-## Open questions
-
-- Which actions are the "most common things", besides seeing today's to-dos and
-  rescheduling them?
-
 ## Requirements
 
-None yet.
+- [REQ-0001: Capture a note from the widget](../requirements/REQ-0001-capture-from-widget.md)
+- [REQ-0002: Mark a to-do as done from the widget](../requirements/REQ-0002-complete-from-widget.md)
+- [REQ-0003: Reschedule a to-do from the widget](../requirements/REQ-0003-reschedule-from-widget.md)

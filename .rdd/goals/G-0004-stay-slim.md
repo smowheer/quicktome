@@ -6,7 +6,7 @@ Orgzly has today.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2027-01-02
 
 ## Success criteria
 
@@ -14,18 +14,17 @@ Proposed
 - quicktome has no features that Smowheer does not use.
 - The Orgzly annoyances that Smowheer names are gone.
 
-## Open questions
-
-- Which Orgzly annoyances should quicktome overcome, besides the cumbersome
-  rescheduling covered by [G-0003](G-0003-act-from-widget.md)?
-- Which Orgzly features does Smowheer really use and need to keep?
-- Which devices should quicktome run on?
-- Should existing Orgzly notes move over to quicktome?
-
 ## Out of scope
 
 - Support for the full org mode.
+- Devices other than an Android phone, for now.
+- Moving existing Orgzly notes over, until quicktome itself is in shape.
+
+## Assumptions
+
+- Smowheer does not know all requirements yet. Further Orgzly annoyances, and
+  Orgzly features worth keeping, will become requirements as they come up.
 
 ## Requirements
 
-None yet.
+- [REQ-0005: Run on an Android phone](../requirements/REQ-0005-run-on-android-phone.md)

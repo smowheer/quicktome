@@ -27,7 +27,11 @@ documentation.
 
 ## Requirements
 
-Add links here as requirements are created.
+- [REQ-0001: Capture a note from the widget](requirements/REQ-0001-capture-from-widget.md)
+- [REQ-0002: Mark a to-do as done from the widget](requirements/REQ-0002-complete-from-widget.md)
+- [REQ-0003: Reschedule a to-do from the widget](requirements/REQ-0003-reschedule-from-widget.md)
+- [REQ-0004: Refile a note](requirements/REQ-0004-refile-a-note.md)
+- [REQ-0005: Run on an Android phone](requirements/REQ-0005-run-on-android-phone.md)
 
 ## ADRs
 

@@ -6,19 +6,13 @@ unsorted.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2027-01-02
 
 ## Success criteria
 
 - Smowheer says that refiling a note feels really good.
 - Moving a note somewhere else is extremely quick.
 
-## Open questions
-
-- Does anything about refiling and organizing in Orgzly annoy Smowheer today?
-- What should notes be organized into, for example notebooks, nested notes, or
-  tags?
-
 ## Requirements
 
-None yet.
+- [REQ-0004: Refile a note](../requirements/REQ-0004-refile-a-note.md)

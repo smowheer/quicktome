@@ -9,23 +9,17 @@ This is the most important goal of quicktome.
 
 ## Status
 
-Proposed
+Approved by Smowheer on 2027-01-02
 
 ## Success criteria
 
 - Smowheer finds taking a note in quicktome extremely quick.
+- Taking a note can be started from the widget.
 - Any kind of thought can be captured without first deciding what it is or where
   it belongs.
 - A captured note can be found again later, and it is visible which notes still
   need a decision about what to do with them.
 
-## Open questions
-
-- Should a new note appear in "to do for today" automatically, as it does for
-  Smowheer in Orgzly? Smowheer leans towards yes, because it shows that the note
-  still needs a decision, but has not decided.
-- Does anything about taking a note in Orgzly annoy Smowheer today?
-
 ## Requirements
 
-None yet.
+- [REQ-0001: Capture a note from the widget](../requirements/REQ-0001-capture-from-widget.md)
