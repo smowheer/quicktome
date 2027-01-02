@@ -16,7 +16,8 @@ Proposed
 
 ## Open questions
 
-- Which Orgzly annoyances should quicktome overcome?
+- Which Orgzly annoyances should quicktome overcome, besides the cumbersome
+  rescheduling covered by [G-0003](G-0003-act-from-widget.md)?
 - Which Orgzly features does Smowheer really use and need to keep?
 - Which devices should quicktome run on?
 - Should existing Orgzly notes move over to quicktome?
