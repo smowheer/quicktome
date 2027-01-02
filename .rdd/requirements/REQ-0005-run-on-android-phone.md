@@ -1,7 +1,8 @@
 # REQ-0005: Run on an Android phone
 
 quicktome runs on an Android phone. That is the only device it has to support for
-now.
+now. Smowheer's phone is a Samsung Galaxy S20 FE on the latest Android version
+available for it.
 
 ## Status
 
@@ -13,12 +14,13 @@ Proposed
 
 ## Acceptance criteria
 
-- AC-1: quicktome can be installed and started on Smowheer's Android phone.
+- AC-1: quicktome can be installed and started on Smowheer's Galaxy S20 FE.
 - AC-2: The quicktome widget can be placed on the home screen of that phone.
 
-## Open questions
+## Assumptions
 
-- Which Android version does Smowheer's phone run?
+- The latest version available for the Galaxy S20 FE is Android 13. This has not
+  been confirmed on the phone itself.
 
 ## Verification
 
