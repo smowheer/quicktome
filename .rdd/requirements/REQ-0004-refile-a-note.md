@@ -1,6 +1,7 @@
 # REQ-0004: Refile a note
 
-Smowheer can move a note to where it belongs.
+Smowheer can go over the inbox at a later time and move each note to the notebook
+where it belongs, for example an app idea to the projects notebook.
 
 ## Status
 
@@ -12,15 +13,10 @@ Proposed
 
 ## Acceptance criteria
 
-- AC-1: A note can be moved to another place, and is then found there and no longer
-  in its old place.
+- AC-1: A note can be moved from the inbox to another notebook, and is then found
+  there and no longer in the inbox.
 - AC-2: Smowheer finds refiling a note extremely quick and says it feels really
   good.
-
-## Open questions
-
-- What should notes be organized into, for example notebooks, nested notes, or
-  tags?
 
 ## Verification
 

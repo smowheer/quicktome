@@ -1,7 +1,8 @@
 # REQ-0001: Capture a note from the widget
 
 Smowheer can start taking a note directly from the widget and write down a
-thought without first deciding what it is or where it belongs.
+thought without first deciding what it is or where it belongs. The note lands in
+the inbox by default.
 
 ## Status
 
@@ -20,10 +21,12 @@ Proposed
   place.
 - AC-3: A saved note is still there after the app is closed and opened again.
 - AC-4: Smowheer finds taking a note this way extremely quick on their phone.
+- AC-5: A new note lands in the inbox notebook unless Smowheer chooses otherwise.
 
 ## Open questions
 
-- Should a new note appear in "to do for today" automatically, as it does for
+- Besides landing in the inbox, should a new note also appear in "to do for
+  today" automatically, as it does for
   Smowheer in Orgzly? Smowheer leans towards yes, because it shows that the note
   still needs a decision, but has not decided.
 
@@ -33,3 +36,4 @@ Proposed
 - AC-2: Unverified: nothing has been built yet.
 - AC-3: Unverified: nothing has been built yet.
 - AC-4: Unverified: nothing has been built yet.
+- AC-5: Unverified: nothing has been built yet.

@@ -16,3 +16,4 @@ Approved by Smowheer on 2027-01-02
 ## Requirements
 
 - [REQ-0004: Refile a note](../requirements/REQ-0004-refile-a-note.md)
+- [REQ-0006: Keep notes in notebooks](../requirements/REQ-0006-keep-notes-in-notebooks.md)
