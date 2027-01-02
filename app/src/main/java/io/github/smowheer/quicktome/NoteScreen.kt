@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -52,6 +53,10 @@ fun NoteScreen(
     onClose: () -> Unit,
 ) {
     var text by rememberSaveable(note.id) { mutableStateOf(note.text) }
+    // Read once, and not again for every letter typed.
+    val notebook = remember(note.notebookId) {
+        store.notebooks().find { it.id == note.notebookId }?.name
+    }
     var choosingDate by remember { mutableStateOf(false) }
     var choosingRepeat by remember { mutableStateOf(false) }
     var choosingNotebook by remember { mutableStateOf(false) }
@@ -91,7 +96,7 @@ fun NoteScreen(
             )
         },
     ) { padding ->
-        Column(Modifier.padding(padding).imePadding()) {
+        Column(Modifier.padding(padding).consumeWindowInsets(padding).imePadding()) {
             TextField(
                 value = text,
                 onValueChange = { text = it },
@@ -108,7 +113,7 @@ fun NoteScreen(
             HorizontalDivider()
             Choice("Date", note.scheduled.label()) { choosingDate = true }
             Choice("Repeat", note.repeat?.label() ?: "Never") { choosingRepeat = true }
-            Choice("Notebook", store.notebooks().find { it.id == note.notebookId }?.name) {
+            Choice("Notebook", notebook) {
                 choosingNotebook = true
             }
             // At the bottom, so that it is next to the keyboard while typing.
