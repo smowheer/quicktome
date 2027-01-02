@@ -14,7 +14,6 @@ Approved by Smowheer on 2027-01-02
 ## Success criteria
 
 - Smowheer finds taking a note in quicktome extremely quick.
-- Taking a note can be started from the widget.
 - Any kind of thought can be captured without first deciding what it is or where
   it belongs.
 - A captured note can be found again later, and it is visible which notes still
