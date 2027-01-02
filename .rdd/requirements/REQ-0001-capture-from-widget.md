@@ -31,11 +31,14 @@ Approved by Smowheer on 2027-01-02
 
 ## Verification
 
-- AC-1: Unverified: nothing has been built yet.
-- AC-2: Unverified: nothing has been built yet.
-- AC-3: Unverified: nothing has been built yet.
-- AC-4: Unverified: nothing has been built yet.
-- AC-5: Unverified: nothing has been built yet.
-- AC-6: Unverified: nothing has been built yet.
-- AC-7: Unverified: nothing has been built yet.
-- AC-8: Unverified: nothing has been built yet.
+- AC-1: Test `new_note_button_opens_the_capture_screen_directly` in [widget tests](../../app/src/test/java/io/github/smowheer/quicktome/TodayWidgetTest.kt)
+- AC-1: Test `opens_ready_to_type` in [capture tests](../../app/src/test/java/io/github/smowheer/quicktome/CaptureActivityTest.kt)
+- AC-2: Test `saves_with_only_text` in [capture tests](../../app/src/test/java/io/github/smowheer/quicktome/CaptureActivityTest.kt)
+- AC-3: Test `note_survives_closing_the_app` in [note store tests](../../app/src/test/java/io/github/smowheer/quicktome/NoteStoreTest.kt)
+- AC-4: Unverified: Smowheer has not tried it on the phone yet.
+- AC-5: Test `new_note_is_an_open_todo_in_the_inbox_for_today` in [note store tests](../../app/src/test/java/io/github/smowheer/quicktome/NoteStoreTest.kt)
+- AC-5: Test `another_notebook_and_no_date_can_be_chosen` in [capture tests](../../app/src/test/java/io/github/smowheer/quicktome/CaptureActivityTest.kt)
+- AC-6: Test `new_note_is_an_open_todo_in_the_inbox_for_today` in [note store tests](../../app/src/test/java/io/github/smowheer/quicktome/NoteStoreTest.kt)
+- AC-7: Test `new_note_is_an_open_todo_in_the_inbox_for_today` in [note store tests](../../app/src/test/java/io/github/smowheer/quicktome/NoteStoreTest.kt)
+- AC-7: Test `another_notebook_and_no_date_can_be_chosen` in [capture tests](../../app/src/test/java/io/github/smowheer/quicktome/CaptureActivityTest.kt)
+- AC-8: Test `date_can_be_removed` in [app tests](../../app/src/test/java/io/github/smowheer/quicktome/AppTest.kt)

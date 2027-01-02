@@ -1,0 +1,33 @@
+name: Android
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      # Falls back to the latest downloads when a build file changed, for example
+      # with each new version number.
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.m2/repository
+          key: gradle-${{ hashFiles('**/*.gradle.kts', 'gradle/wrapper/*.properties') }}
+          restore-keys: gradle-
+      - name: Test, and build the release without signing it
+        run: ./gradlew testDebugUnitTest lintDebug assembleRelease

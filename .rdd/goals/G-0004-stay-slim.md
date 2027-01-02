@@ -29,3 +29,5 @@ Approved by Smowheer on 2027-01-02
 
 - [REQ-0005: Run on an Android phone](../requirements/REQ-0005-run-on-android-phone.md)
 - [REQ-0007: Routine tasks keep their fixed day](../requirements/REQ-0007-routines-keep-their-day.md)
+- [REQ-0008: Back up notes, preferably as plain text](../requirements/REQ-0008-back-up-in-plain-text.md)
+- [REQ-0009: Finish a note next to the keyboard](../requirements/REQ-0009-finish-a-note-near-the-keyboard.md)

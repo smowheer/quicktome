@@ -21,7 +21,7 @@ Approved by Smowheer on 2027-01-02
 
 ## Verification
 
-- AC-1: Unverified: nothing has been built yet.
-- AC-2: Unverified: nothing has been built yet.
-- AC-3: Unverified: nothing has been built yet.
-- AC-4: Unverified: nothing has been built yet.
+- AC-1: Test `several_notebooks_can_be_created_and_named` in [note store tests](../../app/src/test/java/io/github/smowheer/quicktome/NoteStoreTest.kt)
+- AC-2: Test `inbox_is_there_from_the_start` in [note store tests](../../app/src/test/java/io/github/smowheer/quicktome/NoteStoreTest.kt)
+- AC-3: Test `opening_a_notebook_shows_its_notes` in [app tests](../../app/src/test/java/io/github/smowheer/quicktome/AppTest.kt)
+- AC-4: Test `done_note_can_be_deleted_by_hand` in [app tests](../../app/src/test/java/io/github/smowheer/quicktome/AppTest.kt)

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:theme="@android:style/Theme.DeviceDefault.DayNight">
+
+    <LinearLayout
+        android:id="@+id/widget_header"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="?android:attr/selectableItemBackground"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="@string/today"
+            android:textColor="@color/on_surface"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/widget_add"
+            android:layout_width="72dp"
+            android:layout_height="44dp"
+            android:background="@drawable/accent_pill"
+            android:contentDescription="@string/new_note"
+            android:src="@drawable/ic_add"
+            android:tint="@color/on_accent" />
+    </LinearLayout>
+
+    <!-- Shown in place of the header while a to-do is being rescheduled. Buttons
+         outside the list can each open their own screen; list rows can not. -->
+    <LinearLayout
+        android:id="@+id/widget_panel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/panel_background"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/panel_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingStart="12dp"
+                android:paddingEnd="4dp"
+                android:textColor="@color/on_surface"
+                android:textSize="15sp" />
+
+            <ImageButton
+                android:id="@+id/panel_open"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="@string/open"
+                android:src="@drawable/ic_edit"
+                android:tint="@color/on_surface_muted" />
+
+            <ImageButton
+                android:id="@+id/panel_cancel"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="@string/cancel"
+                android:src="@drawable/ic_close"
+                android:tint="@color/on_surface_muted" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/panel_tomorrow"
+                style="@style/WidgetPanelButton"
+                android:text="@string/tomorrow" />
+
+            <TextView
+                android:id="@+id/panel_next_week"
+                style="@style/WidgetPanelButton"
+                android:text="@string/next_week" />
+
+            <TextView
+                android:id="@+id/panel_pick"
+                style="@style/WidgetPanelButton"
+                android:text="@string/pick_date" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/widget_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@null" />
+
+        <TextView
+            android:id="@+id/widget_empty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/nothing_today"
+            android:textColor="@color/on_surface_muted"
+            android:textSize="15sp" />
+    </FrameLayout>
+</LinearLayout>

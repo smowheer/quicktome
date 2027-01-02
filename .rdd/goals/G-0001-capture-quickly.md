@@ -22,3 +22,4 @@ Approved by Smowheer on 2027-01-02
 ## Requirements
 
 - [REQ-0001: Capture a note from the widget](../requirements/REQ-0001-capture-from-widget.md)
+- [REQ-0009: Finish a note next to the keyboard](../requirements/REQ-0009-finish-a-note-near-the-keyboard.md)

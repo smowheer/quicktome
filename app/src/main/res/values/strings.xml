@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">quicktome</string>
+    <string name="widget_name">Today</string>
+    <string name="widget_description">Today\'s to-dos. Take a note, mark one done or move it to another day.</string>
+    <string name="today">Today</string>
+    <string name="tomorrow">Tomorrow</string>
+    <string name="next_week">Next week</string>
+    <string name="pick_date">Pick date</string>
+    <string name="open">Open</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="new_note">New note</string>
+    <string name="mark_done">Mark as done</string>
+    <string name="reschedule">Reschedule</string>
+    <string name="nothing_today">Nothing left for today</string>
+    <string name="capture_hint">What\'s on your mind?</string>
+</resources>
