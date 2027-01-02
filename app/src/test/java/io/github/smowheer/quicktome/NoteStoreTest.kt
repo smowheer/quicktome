@@ -1,6 +1,7 @@
 package io.github.smowheer.quicktome
 
 import android.content.Context
+import android.database.sqlite.SQLiteDatabase
 import java.time.LocalDate
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -93,6 +94,54 @@ class NoteStoreTest {
         val id = store.addNote("Sport", scheduled = LocalDate.parse("2027-01-05"))
         store.setRepeat(id, Repeat.decode("W:1,3,5"))
         assertEquals(LocalDate.parse("2027-01-06"), store.note(id)?.scheduled)
+    }
+
+    private fun textsIn(notebook: Long) = store.notesIn(notebook).map { it.text }
+
+    @Test
+    fun new_and_refiled_notes_go_on_top_of_their_notebook() {
+        val projects = store.addNotebook("Projects")
+        val old = store.addNote("Old idea")
+        store.addNote("First", projects)
+        store.addNote("Second", projects)
+        assertEquals(listOf("Second", "First"), textsIn(projects))
+        store.move(old, projects)
+        assertEquals(listOf("Old idea", "Second", "First"), textsIn(projects))
+        store.addNote("Newest", projects)
+        assertEquals(listOf("Newest", "Old idea", "Second", "First"), textsIn(projects))
+    }
+
+    @Test
+    fun undoing_a_refile_puts_the_note_back_in_its_place() {
+        val projects = store.addNotebook("Projects")
+        store.addNote("First")
+        val note = store.note(store.addNote("Second"))!!
+        store.addNote("Third")
+        store.move(note.id, projects)
+        store.restore(note)
+        assertEquals(listOf("Third", "Second", "First"), textsIn(NoteStore.INBOX))
+    }
+
+    @Test
+    fun update_from_the_first_version_keeps_notes_and_their_order() {
+        val file = context.getDatabasePath("quicktome.db").apply { parentFile!!.mkdirs() }
+        SQLiteDatabase.openOrCreateDatabase(file, null).use { db ->
+            db.execSQL("CREATE TABLE notebooks (id INTEGER PRIMARY KEY, name TEXT NOT NULL)")
+            db.execSQL(
+                "CREATE TABLE notes (id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    "notebook_id INTEGER NOT NULL REFERENCES notebooks(id), text TEXT NOT NULL, " +
+                    "done INTEGER NOT NULL DEFAULT 0, scheduled TEXT, repeat TEXT)"
+            )
+            db.execSQL("INSERT INTO notebooks VALUES (1, 'Inbox'), (2, 'Projects')")
+            db.execSQL("INSERT INTO notes VALUES (1, 1, 'Old', 0, '2027-01-01', 'M:1')")
+            db.execSQL("INSERT INTO notes VALUES (2, 2, 'First', 0, NULL, NULL)")
+            db.execSQL("INSERT INTO notes VALUES (3, 2, 'Second', 0, NULL, NULL)")
+            db.version = 1
+        }
+        assertEquals(listOf("Second", "First"), textsIn(2))
+        assertEquals(Repeat.Monthly(1), store.note(1)?.repeat)
+        store.move(1, 2)
+        assertEquals(listOf("Old", "Second", "First"), textsIn(2))
     }
 
     @Test

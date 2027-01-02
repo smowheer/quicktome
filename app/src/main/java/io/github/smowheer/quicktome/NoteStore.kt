@@ -16,6 +16,8 @@ data class Note(
     val done: Boolean,
     val scheduled: LocalDate?,
     val repeat: Repeat?,
+    /** Goes up with every note that arrives in a notebook, so the highest is on top. */
+    val position: Long,
 )
 
 /**
@@ -23,7 +25,7 @@ data class Note(
  * the data is small, and a saved note is on disk before the screen closes.
  */
 class NoteStore private constructor(private val context: Context) :
-    SQLiteOpenHelper(context, "quicktome.db", null, 1) {
+    SQLiteOpenHelper(context, "quicktome.db", null, 2) {
 
     private val listeners = mutableSetOf<() -> Unit>()
 
@@ -38,14 +40,20 @@ class NoteStore private constructor(private val context: Context) :
                 text TEXT NOT NULL,
                 done INTEGER NOT NULL DEFAULT 0,
                 scheduled TEXT,
-                repeat TEXT
+                repeat TEXT,
+                position INTEGER NOT NULL DEFAULT 0
             )"""
         )
         db.execSQL("INSERT INTO notebooks (id, name) VALUES ($INBOX, 'Inbox')")
     }
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) =
-        error("No upgrade from version $oldVersion to $newVersion")
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        // Version 1 sorted notebooks by ID, so this keeps every note in its place.
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE notes ADD COLUMN position INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("UPDATE notes SET position = id")
+        }
+    }
 
     fun addListener(listener: () -> Unit) {
         listeners += listener
@@ -85,17 +93,21 @@ class NoteStore private constructor(private val context: Context) :
 
     fun note(id: Long): Note? = notes("id = $id").firstOrNull()
 
-    /** To-dos first, then done notes; the newest first in both. */
-    fun notesIn(notebookId: Long): List<Note> = notes("notebook_id = $notebookId")
+    /** To-dos first, then done notes. In both, the note that arrived here last is on top. */
+    fun notesIn(notebookId: Long): List<Note> =
+        notes("notebook_id = $notebookId", orderBy = "done, position DESC")
 
-    /** Open to-dos scheduled for [today] or earlier. ISO dates sort as text. */
+    /**
+     * Open to-dos scheduled for [today] or earlier, the newest first. Refiling does not
+     * move them around in this list. ISO dates sort as text.
+     */
     fun dueNotes(today: LocalDate = LocalDate.now()): List<Note> =
         notes("done = 0 AND scheduled <= '$today'")
 
-    private fun notes(where: String): List<Note> = readableDatabase
+    private fun notes(where: String, orderBy: String = "id DESC"): List<Note> = readableDatabase
         .rawQuery(
-            "SELECT id, notebook_id, text, done, scheduled, repeat FROM notes " +
-                "WHERE $where ORDER BY done, id DESC",
+            "SELECT id, notebook_id, text, done, scheduled, repeat, position FROM notes " +
+                "WHERE $where ORDER BY $orderBy",
             null,
         )
         .toList {
@@ -106,6 +118,7 @@ class NoteStore private constructor(private val context: Context) :
                 done = getInt(3) != 0,
                 scheduled = getString(4)?.let(LocalDate::parse),
                 repeat = getString(5)?.let(Repeat::decode),
+                position = getLong(6),
             )
         }
 
@@ -118,6 +131,7 @@ class NoteStore private constructor(private val context: Context) :
             put("text", text.trim())
             put("notebook_id", notebookId)
             put("scheduled", scheduled?.toString())
+            put("position", topPosition())
         }
         val id = writableDatabase.insertOrThrow("notes", null, values)
         changed()
@@ -126,7 +140,16 @@ class NoteStore private constructor(private val context: Context) :
 
     fun setText(id: Long, text: String) = update(id) { put("text", text.trim()) }
 
-    fun move(id: Long, notebookId: Long) = update(id) { put("notebook_id", notebookId) }
+    /** Puts the note on top of the other notebook, like a new one. */
+    fun move(id: Long, notebookId: Long) = update(id) {
+        put("notebook_id", notebookId)
+        put("position", topPosition())
+    }
+
+    private fun topPosition(): Long = readableDatabase
+        .rawQuery("SELECT COALESCE(MAX(position), 0) + 1 FROM notes", null)
+        .toList { getLong(0) }
+        .single()
 
     /** Moves one occurrence. A routine keeps its rule; without a date it can not repeat. */
     fun schedule(id: Long, date: LocalDate?) = update(id) {
@@ -174,6 +197,7 @@ class NoteStore private constructor(private val context: Context) :
             put("done", if (note.done) 1 else 0)
             put("scheduled", note.scheduled?.toString())
             put("repeat", note.repeat?.encode())
+            put("position", note.position)
         }
         writableDatabase.replaceOrThrow("notes", null, values)
         changed()
