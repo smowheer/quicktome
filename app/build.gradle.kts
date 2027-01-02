@@ -51,6 +51,11 @@ android {
         unitTests.all {
             it.maxParallelForks = 2
             it.maxHeapSize = "2g"
+            // Robolectric downloads Android by itself; see the mirror in settings.gradle.kts.
+            it.systemProperty(
+                "robolectric.dependency.repo.url",
+                "https://maven-central.storage-download.googleapis.com/maven2",
+            )
         }
     }
 }
