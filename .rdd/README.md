@@ -34,6 +34,7 @@ documentation.
 - [REQ-0005: Run on an Android phone](requirements/REQ-0005-run-on-android-phone.md)
 - [REQ-0006: Keep notes in notebooks](requirements/REQ-0006-keep-notes-in-notebooks.md)
 - [REQ-0007: Routine tasks keep their fixed day](requirements/REQ-0007-routines-keep-their-day.md)
+- [REQ-0008: Back up notes, preferably as plain text](requirements/REQ-0008-back-up-in-plain-text.md)
 
 ## ADRs
 
