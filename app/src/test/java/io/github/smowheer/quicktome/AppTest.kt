@@ -2,16 +2,21 @@ package io.github.smowheer.quicktome
 
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.unit.dp
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.MonthDay
@@ -105,6 +110,23 @@ class AppTest {
         assertEquals("Buy oat milk", store.note(id)?.text)
     }
 
+    @Test
+    fun long_note_is_finished_with_the_button_at_the_bottom() {
+        val id = add("Buy milk")
+        val long = (1..60).joinToString("\n") { "Line $it" }
+        tap("Buy milk")
+        rule.onNode(hasSetTextAction()).performTextReplacement(long)
+        val save = rule.onNodeWithText("Save").assertIsDisplayed().getUnclippedBoundsInRoot()
+        val text = rule.onNode(hasSetTextAction()).getUnclippedBoundsInRoot()
+        val screen = rule.onRoot().getUnclippedBoundsInRoot()
+        assertTrue(save.top >= text.bottom)
+        assertTrue(screen.bottom - save.bottom < 32.dp)
+        tap("Save")
+        rule.waitForIdle()
+        assertEquals(long, store.note(id)?.text)
+        rule.onNode(hasText("Today") and isSelectable()).assertIsDisplayed()
+    }
+
     private fun repeatOf(choose: () -> Unit): Repeat? {
         val id = add("Routine")
         tap("Routine")
@@ -142,7 +164,7 @@ class AppTest {
             val names = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
             DayOfWeek.entries.filter { (it in wanted) != (it == today.dayOfWeek) }
                 .forEach { tap(names[it.value - 1]) }
-            tap("Save")
+            rule.onNode(hasText("Save") and hasAnyAncestor(isDialog())).performClick()
         }
         assertEquals(Repeat.Weekdays(wanted), repeat)
     }

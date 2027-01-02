@@ -1,6 +1,10 @@
 package io.github.smowheer.quicktome
 
+import android.graphics.Insets
+import android.graphics.Rect
 import android.view.View
+import android.view.ViewGroup
+import android.view.WindowInsets
 import android.widget.EditText
 import android.widget.TextView
 import java.time.LocalDate
@@ -51,6 +55,35 @@ class CaptureActivityTest {
         val note = store.notesIn(NoteStore.INBOX).single()
         assertEquals("Buy milk", note.text)
         assertEquals(LocalDate.now(), note.scheduled)
+    }
+
+    @Test
+    fun save_stays_above_the_keyboard_for_a_long_note() {
+        val screen = open()
+        screen.input.setText((1..60).joinToString("\n") { "Line $it" })
+        val root = screen.get().findViewById<View>(R.id.capture_root)
+        val keyboard = 700
+        root.dispatchApplyWindowInsets(
+            WindowInsets.Builder()
+                .setInsets(WindowInsets.Type.ime(), Insets.of(0, 0, 0, keyboard))
+                .build()
+        )
+        root.measure(
+            View.MeasureSpec.makeMeasureSpec(1080, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(1600, View.MeasureSpec.EXACTLY),
+        )
+        root.layout(0, 0, 1080, 1600)
+
+        fun bounds(id: Int) = Rect().also {
+            val view = screen.get().findViewById<View>(id)
+            view.getDrawingRect(it)
+            (root as ViewGroup).offsetDescendantRectToMyCoords(view, it)
+        }
+        val save = bounds(R.id.capture_save)
+        val density = root.resources.displayMetrics.density
+        assertTrue(save.top >= bounds(R.id.capture_text).bottom)
+        assertTrue(save.bottom <= 1600 - keyboard)
+        assertTrue(1600 - keyboard - save.bottom < 16 * density)
     }
 
     @Test

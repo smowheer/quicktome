@@ -35,6 +35,7 @@ documentation.
 - [REQ-0006: Keep notes in notebooks](requirements/REQ-0006-keep-notes-in-notebooks.md)
 - [REQ-0007: Routine tasks keep their fixed day](requirements/REQ-0007-routines-keep-their-day.md)
 - [REQ-0008: Back up notes, preferably as plain text](requirements/REQ-0008-back-up-in-plain-text.md)
+- [REQ-0009: Finish a note next to the keyboard](requirements/REQ-0009-finish-a-note-near-the-keyboard.md)
 
 ## ADRs
 
