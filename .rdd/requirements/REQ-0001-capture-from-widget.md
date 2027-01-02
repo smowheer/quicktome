@@ -2,7 +2,7 @@
 
 Smowheer can start taking a note directly from the widget and write down a
 thought without first deciding what it is or where it belongs. The note lands in
-the inbox by default.
+the inbox by default and starts as a to-do.
 
 ## Status
 
@@ -22,6 +22,7 @@ Proposed
 - AC-3: A saved note is still there after the app is closed and opened again.
 - AC-4: Smowheer finds taking a note this way extremely quick on their phone.
 - AC-5: A new note lands in the inbox notebook unless Smowheer chooses otherwise.
+- AC-6: A new note starts in the to-do state.
 
 ## Open questions
 
@@ -37,3 +38,4 @@ Proposed
 - AC-3: Unverified: nothing has been built yet.
 - AC-4: Unverified: nothing has been built yet.
 - AC-5: Unverified: nothing has been built yet.
+- AC-6: Unverified: nothing has been built yet.

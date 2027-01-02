@@ -19,13 +19,16 @@ Proposed
   widget.
 - AC-3: Smowheer finds rescheduling from the widget quick and not cumbersome on
   their phone.
+- AC-4: Tomorrow is offered as a new date with one tap, and means the day after the
+  current day, whatever the to-do's old date was.
 
 ## Open questions
 
-- Which new dates should be one tap away, for example tomorrow or next week?
+- Besides tomorrow, should next week and a date picker be offered too?
 
 ## Verification
 
 - AC-1: Unverified: nothing has been built yet.
 - AC-2: Unverified: nothing has been built yet.
 - AC-3: Unverified: nothing has been built yet.
+- AC-4: Unverified: nothing has been built yet.

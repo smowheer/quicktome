@@ -28,3 +28,4 @@ Approved by Smowheer on 2027-01-02
 ## Requirements
 
 - [REQ-0005: Run on an Android phone](../requirements/REQ-0005-run-on-android-phone.md)
+- [REQ-0007: Routine tasks keep their fixed day](../requirements/REQ-0007-routines-keep-their-day.md)
