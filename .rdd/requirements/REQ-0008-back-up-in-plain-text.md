@@ -4,6 +4,9 @@ Smowheer can make a backup of the notes, preferably in plain text. Smowheer aske
 for this on 2027-01-02 as a later step, once the app has taken more shape. It is
 not to be built yet.
 
+As an example of how it works today, Smowheer named Orgzly, which syncs on demand to
+Smowheer's Dropbox.
+
 ## Status
 
 Proposed
@@ -19,8 +22,10 @@ Proposed
 
 ## Open questions
 
-- Should a backup be made by hand, automatically, or both?
-- Where should it be saved: on the phone, or somewhere else?
+- Is starting a backup by hand enough, as in Orgzly, or should it also run by itself?
+- Should it go to Dropbox, as in Orgzly, or somewhere else?
+- Is a copy of the notes enough, or should changes made to the files in Dropbox come
+  back into quicktome, as a sync would do?
 - Should quicktome be able to restore notes from it?
 
 ## Verification
